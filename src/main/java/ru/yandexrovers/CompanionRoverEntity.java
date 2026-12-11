@@ -22,7 +22,7 @@ public class CompanionRoverEntity extends TamableAnimal {
     }
 
     public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() {
-        return TamableAnimal.createMobAttributes()
+        return net.minecraft.world.entity.Mob.createMobAttributes()
             .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 16.0D)
             .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.26D)
             .add(net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT, 0.6D);
@@ -50,7 +50,7 @@ public class CompanionRoverEntity extends TamableAnimal {
             this.level().playSound(null, this.blockPosition(), SoundEvents.PLAYER_LEVELUP,
                 SoundSource.NEUTRAL, 0.5F, 1.4F);
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                "Ровер-компаньон теперь следует за вами! Shift + ПКМ — остановить или продолжить."), true);
+                "Ровер-компаньон теперь следует за вами! ПКМ — остановить или продолжить."), true);
             return InteractionResult.CONSUME;
         }
 
