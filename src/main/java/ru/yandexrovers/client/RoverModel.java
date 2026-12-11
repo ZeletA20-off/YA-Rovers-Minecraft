@@ -42,8 +42,8 @@ public class RoverModel<T extends Entity> extends EntityModel<T> {
             for (int z : new int[]{-7, 0, 7}) {
                 wheelGroup.addOrReplaceChild("wheel_" + side + "_" + z,
                     CubeListBuilder.create().texOffs(0, 0).addBox(
-                        side < 0 ? -8.0F : 6.0F, -3.0F, z - 2.0F, 2.0F, 6.0F, 4.0F),
-                    PartPose.ZERO);
+                        -1.0F, -3.0F, -2.0F, 2.0F, 6.0F, 4.0F),
+                    PartPose.offset(side * 7.0F, 0.0F, z));
             }
         }
 
@@ -62,6 +62,6 @@ public class RoverModel<T extends Entity> extends EntityModel<T> {
                           float ageInTicks, float netHeadYaw, float headPitch) {
         float spin = entity.getDeltaMovement().horizontalDistanceSqr() > 0.0001D
             ? ageInTicks * 0.8F : 0.0F;
-        this.wheels.getAllParts().forEach(part -> part.xRot = spin);
+        this.wheels.getChildren().values().forEach(part -> part.xRot = spin);
     }
 }
