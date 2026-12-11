@@ -11,9 +11,13 @@ public final class ModItems {
     public static final DeferredItem<Item> DELIVERY_PACKAGE =
         ITEMS.registerSimpleItem("delivery_package", new Item.Properties().stacksTo(16));
 
-    // Spawn egg is registered through the normal item registry; entity binding is resolved by the entity type.
     public static final DeferredItem<Item> ROVER_SPAWN_EGG =
         ITEMS.register("rover_spawn_egg", () -> new SpawnEggItem(ModEntities.DELIVERY_ROVER.get(),
             0xF5C400, 0x333333, new Item.Properties()));
+
+    public static final DeferredItem<Item> COMPANION_ROVER_SPAWN_EGG =
+        ITEMS.register("companion_rover_spawn_egg", () -> new SpawnEggItem(ModEntities.COMPANION_ROVER.get(),
+            0xF5C400, 0x222222, new Item.Properties()));
+
     private ModItems() {}
 }
