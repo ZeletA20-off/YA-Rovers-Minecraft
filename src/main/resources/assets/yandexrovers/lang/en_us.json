@@ -1,0 +1,7 @@
+{
+  "entity.yandexrovers.delivery_rover": "Yandex Delivery Rover",
+  "entity.yandexrovers.companion_rover": "Yandex Companion Rover",
+  "item.yandexrovers.rover_spawn_egg": "Delivery Rover Spawn Egg",
+  "item.yandexrovers.companion_rover_spawn_egg": "Companion Rover Spawn Egg",
+  "item.yandexrovers.delivery_package": "Delivery Package"
+}
