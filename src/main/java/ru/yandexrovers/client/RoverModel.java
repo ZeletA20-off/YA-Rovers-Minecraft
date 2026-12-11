@@ -32,11 +32,10 @@ public class RoverModel<T extends Entity> extends HierarchicalModel<T> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // Main chassis + raised yellow cover: 16 pixels tall, approximately one block.
         root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0)
             .addBox(-6.0F, -13.0F, -10.0F, 12.0F, 10.0F, 20.0F),
             PartPose.offset(0.0F, 19.0F, 0.0F));
-        root.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(50, 0)
+        root.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(64, 0)
             .addBox(-5.5F, -15.0F, -8.0F, 11.0F, 2.0F, 16.0F),
             PartPose.offset(0.0F, 19.0F, 0.0F));
 
@@ -44,26 +43,24 @@ public class RoverModel<T extends Entity> extends HierarchicalModel<T> {
             PartPose.offset(0.0F, 21.0F, 0.0F));
         for (int side : new int[]{-1, 1}) {
             for (int z : new int[]{-7, 0, 7}) {
-                // Eight facets around the Y/Z circumference make a chunky round tire.
-                CubeListBuilder tire = CubeListBuilder.create().texOffs(0, 28)
-                    .addBox(-1.5F, -3.0F, -1.0F, 3.0F, 2.0F, 2.0F)
-                    .addBox(-1.5F, 1.0F, -1.0F, 3.0F, 2.0F, 2.0F)
-                    .addBox(-1.5F, -1.0F, -3.0F, 3.0F, 2.0F, 2.0F)
-                    .addBox(-1.5F, -1.0F, 1.0F, 3.0F, 2.0F, 2.0F)
-                    .addBox(-1.5F, -2.0F, -2.0F, 3.0F, 1.0F, 1.0F)
-                    .addBox(-1.5F, -2.0F, 1.0F, 3.0F, 1.0F, 1.0F)
-                    .addBox(-1.5F, 1.0F, -2.0F, 3.0F, 1.0F, 1.0F)
-                    .addBox(-1.5F, 1.0F, 1.0F, 3.0F, 1.0F, 1.0F);
-                wheelGroup.addOrReplaceChild("wheel_" + side + "_" + z, tire,
+                wheelGroup.addOrReplaceChild("wheel_" + side + "_" + z,
+                    CubeListBuilder.create().texOffs(64, 24)
+                        .addBox(-1.5F, -3.0F, -3.0F, 3.0F, 6.0F, 6.0F),
                     PartPose.offset(side * 7.0F, 0.0F, z));
             }
         }
 
-        root.addOrReplaceChild("sensors", CubeListBuilder.create().texOffs(0, 47)
-            .addBox(-2.0F, -13.0F, -9.0F, 4.0F, 1.0F, 2.0F)
-            .addBox(-4.0F, -11.0F, -10.5F, 2.0F, 2.0F, 1.0F)
-            .addBox(2.0F, -11.0F, -10.5F, 2.0F, 2.0F, 1.0F),
+        PartDefinition sensors = root.addOrReplaceChild("sensors", CubeListBuilder.create(),
             PartPose.offset(0.0F, 19.0F, 0.0F));
+        sensors.addOrReplaceChild("lid_sensor",
+            CubeListBuilder.create().texOffs(84, 24).addBox(-2.0F, -13.0F, -9.0F, 4.0F, 1.0F, 2.0F),
+            PartPose.ZERO);
+        sensors.addOrReplaceChild("left_sensor",
+            CubeListBuilder.create().texOffs(96, 24).addBox(-4.0F, -11.0F, -10.5F, 2.0F, 2.0F, 1.0F),
+            PartPose.ZERO);
+        sensors.addOrReplaceChild("right_sensor",
+            CubeListBuilder.create().texOffs(104, 24).addBox(2.0F, -11.0F, -10.5F, 2.0F, 2.0F, 1.0F),
+            PartPose.ZERO);
         return LayerDefinition.create(mesh, 128, 64);
     }
 
