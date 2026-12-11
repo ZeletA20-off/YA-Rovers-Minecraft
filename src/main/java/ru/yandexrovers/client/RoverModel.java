@@ -33,7 +33,7 @@ public class RoverModel<T extends Entity> extends EntityModel<T> {
             PartPose.offset(0.0F, 19.0F, 0.0F));
 
         root.addOrReplaceChild("lid",
-            CubeListBuilder.create().texOffs(0, 0).addBox(-5.5F, -6.0F, -8.0F, 11.0F, 2.0F, 16.0F),
+            CubeListBuilder.create().texOffs(50, 0).addBox(-5.5F, -6.0F, -8.0F, 11.0F, 2.0F, 16.0F),
             PartPose.offset(0.0F, 19.0F, 0.0F));
 
         PartDefinition wheelGroup = root.addOrReplaceChild("wheels",
@@ -41,20 +41,20 @@ public class RoverModel<T extends Entity> extends EntityModel<T> {
         for (int side : new int[]{-1, 1}) {
             for (int z : new int[]{-7, 0, 7}) {
                 wheelGroup.addOrReplaceChild("wheel_" + side + "_" + z,
-                    CubeListBuilder.create().texOffs(0, 0).addBox(
+                    CubeListBuilder.create().texOffs(0, 28).addBox(
                         -1.0F, -3.0F, -2.0F, 2.0F, 6.0F, 4.0F),
                     PartPose.offset(side * 7.0F, 0.0F, z));
             }
         }
 
         root.addOrReplaceChild("sensors",
-            CubeListBuilder.create().texOffs(0, 0)
+            CubeListBuilder.create().texOffs(0, 47)
                 .addBox(-2.0F, -7.0F, -9.0F, 4.0F, 1.0F, 2.0F)
                 .addBox(-4.0F, -5.0F, -10.5F, 2.0F, 2.0F, 1.0F)
                 .addBox(2.0F, -5.0F, -10.5F, 2.0F, 2.0F, 1.0F),
             PartPose.offset(0.0F, 19.0F, 0.0F));
 
-        return LayerDefinition.create(mesh, 64, 32);
+        return LayerDefinition.create(mesh, 128, 64);
     }
 
     @Override
