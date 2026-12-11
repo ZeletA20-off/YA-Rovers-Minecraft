@@ -1,6 +1,5 @@
 package ru.yandexrovers.client;
 
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -19,7 +18,7 @@ public final class RoverClientEvents {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.DELIVERY_ROVER.get(), RoverRenderer::new);
-        event.registerEntityRenderer(ModEntities.COMPANION_ROVER.get(), RoverRenderer::new);
+        event.registerEntityRenderer(ModEntities.DELIVERY_ROVER.get(), context -> new RoverRenderer<>(context));
+        event.registerEntityRenderer(ModEntities.COMPANION_ROVER.get(), context -> new RoverRenderer<>(context));
     }
 }
