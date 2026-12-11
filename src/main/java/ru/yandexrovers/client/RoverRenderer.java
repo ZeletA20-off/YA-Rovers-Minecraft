@@ -10,7 +10,7 @@ import ru.yandexrovers.DeliveryRoverEntity;
 
 public class RoverRenderer<T extends Mob> extends MobRenderer<T, RoverModel<T>> {
     private static final ResourceLocation TEXTURE =
-        ResourceLocation.fromNamespaceAndPath("minecraft", "textures/block/white_concrete.png");
+        ResourceLocation.fromNamespaceAndPath("yandexrovers", "textures/entity/rover.png");
 
     public RoverRenderer(EntityRendererProvider.Context context) {
         super(context, new RoverModel<>(context.bakeLayer(RoverModel.LAYER)), 0.35F);
