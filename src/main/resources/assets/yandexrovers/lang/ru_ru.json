@@ -1,0 +1,7 @@
+{
+  "entity.yandexrovers.delivery_rover": "Ровер-курьер Яндекса",
+  "entity.yandexrovers.companion_rover": "Ровер-компаньон Яндекса",
+  "item.yandexrovers.rover_spawn_egg": "Яйцо призыва ровера-курьера",
+  "item.yandexrovers.companion_rover_spawn_egg": "Яйцо призыва ровера-компаньона",
+  "item.yandexrovers.delivery_package": "Посылка"
+}
