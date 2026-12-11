@@ -13,7 +13,12 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<DeliveryRoverEntity>> DELIVERY_ROVER =
         ENTITY_TYPES.register("delivery_rover", () ->
             EntityType.Builder.<DeliveryRoverEntity>of(DeliveryRoverEntity::new, MobCategory.MISC)
-                .sized(0.85F, 0.75F).clientTrackingRange(10).updateInterval(3).build("delivery_rover"));
+                .sized(0.95F, 0.8F).clientTrackingRange(10).updateInterval(3).build("delivery_rover"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CompanionRoverEntity>> COMPANION_ROVER =
+        ENTITY_TYPES.register("companion_rover", () ->
+            EntityType.Builder.<CompanionRoverEntity>of(CompanionRoverEntity::new, MobCategory.CREATURE)
+                .sized(0.95F, 0.8F).clientTrackingRange(10).updateInterval(3).build("companion_rover"));
 
     private ModEntities() {}
 }
