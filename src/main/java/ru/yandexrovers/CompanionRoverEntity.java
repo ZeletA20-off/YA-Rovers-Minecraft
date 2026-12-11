@@ -8,7 +8,6 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.SitWhenOrderedToSitGoal;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -31,7 +30,12 @@ public class CompanionRoverEntity extends TamableAnimal {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new SitWhenOrderedToSitGoal(this));
+        this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.Goal() {
+            { this.setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.JUMP)); }
+            @Override public boolean canUse() { return CompanionRoverEntity.this.isOrderedToSit(); }
+            @Override public boolean canContinueToUse() { return CompanionRoverEntity.this.isOrderedToSit(); }
+            @Override public void tick() { CompanionRoverEntity.this.getNavigation().stop(); }
+        });
         this.goalSelector.addGoal(2, new FollowOwnerGoal(this, 1.1D, 5.0F, 2.0F));
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.75D));
         this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -39,7 +43,7 @@ public class CompanionRoverEntity extends TamableAnimal {
     }
 
     @Override
-    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (this.level().isClientSide) {
             return InteractionResult.SUCCESS;
         }
